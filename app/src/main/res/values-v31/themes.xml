@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.TravelBudget" parent="Base.Theme.TravelBudget">
+        <item name="android:windowSplashScreenBackground">@color/teal_primary</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_monochrome</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/orange_deep</item>
+    </style>
+</resources>
