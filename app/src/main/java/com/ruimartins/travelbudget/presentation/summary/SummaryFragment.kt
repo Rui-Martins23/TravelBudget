@@ -25,14 +25,17 @@ class SummaryFragment : Fragment(R.layout.fragment_summary) {
         super.onViewCreated(view, savedInstanceState)
         val binding = FragmentSummaryBinding.bind(view)
         val viewModel = ViewModelProvider(requireActivity())[BudgetViewModel::class.java]
-        val dateFormat = SimpleDateFormat("dd/MM/yyyy", Locale.forLanguageTag("pt-PT"))
-        dateFormat.timeZone = TimeZone.getTimeZone("UTC")
+        val dateFormat = SimpleDateFormat("dd/MM/yyyy", Locale.forLanguageTag("pt-PT")).apply {
+            timeZone = TimeZone.getTimeZone("UTC")
+        }
 
         viewModel.trip.observe(viewLifecycleOwner) { trip ->
+            val tripTitle = trip.name.ifBlank { trip.destination }.ifBlank { "Nova viagem" }
             val start = trip.startDateMillis?.let { dateFormat.format(Date(it)) }
             val end = trip.endDateMillis?.let { dateFormat.format(Date(it)) }
             val dates = if (start != null && end != null) "$start a $end" else "Sem datas"
-            val travelers = if (trip.travelers == 1) "1 viajante" else "${trip.travelers} viajantes"
+            val travelersCount = trip.travelers.coerceAtLeast(1)
+            val travelers = if (travelersCount == 1) "1 viajante" else "$travelersCount viajantes"
             val transport = when (trip.transportMode) {
                 TransportMode.PLANE -> "Avião"
                 TransportMode.CAR -> "Carro"
@@ -40,9 +43,12 @@ class SummaryFragment : Fragment(R.layout.fragment_summary) {
                 TransportMode.TRAIN -> "Comboio"
             }
 
-            binding.textTripName.text = trip.name
-            binding.textTripDates.text = dates
-            binding.textTotalMeta.text = "${trip.name} · $dates · $travelers · $transport"
+            binding.textTripName.text = tripTitle
+            binding.textTripDates.text = listOfNotNull(
+                trip.destination.takeIf { it.isNotBlank() && it != tripTitle },
+                dates
+            ).joinToString(" · ")
+            binding.textTotalMeta.text = "$tripTitle · $dates · $travelers · $transport"
             binding.textPerPersonSubtitle.text = "Divisão igual por $travelers"
         }
 

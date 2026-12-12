@@ -1,53 +1,99 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     style="@style/Widget.TravelBudget.Card"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginTop="12dp">
+    android:layout_marginTop="12dp"
+    app:cardElevation="1dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:padding="12dp">
+        android:orientation="vertical"
+        android:padding="16dp">
 
-        <ImageView
-            android:id="@+id/iconExtra"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
-            android:padding="10dp"
-            android:scaleType="centerInside"
-            android:importantForAccessibility="no" />
-
-        <TextView
-            android:id="@+id/textExtraLabel"
-            android:layout_width="0dp"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginStart="12dp"
-            android:textColor="@color/charcoal_text"
-            android:textSize="15sp"
-            android:textStyle="bold" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-        <TextView
-            android:id="@+id/textExtraValue"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_expenses_value_pill"
-            android:paddingHorizontal="10dp"
-            android:paddingVertical="6dp"
-            android:textColor="@color/charcoal_text"
-            android:textStyle="bold" />
+            <ImageView
+                android:id="@+id/iconExtra"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:importantForAccessibility="no"
+                android:padding="10dp"
+                android:scaleType="centerInside"
+                tools:background="@drawable/bg_expenses_icon_orange"
+                tools:src="@drawable/ic_expenses_lodging" />
 
-        <androidx.appcompat.widget.AppCompatImageButton
-            android:id="@+id/buttonRemoveExtra"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:scaleType="centerInside"
-            android:src="@drawable/ic_expenses_close"
-            android:contentDescription="Remover despesa" />
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/textExtraLabel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/charcoal_text"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    tools:text="Alojamento" />
+
+                <TextView
+                    android:id="@+id/textExtraSubtitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textColor="#43565B"
+                    android:textSize="13sp"
+                    tools:text="4 noites" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/textExtraValue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_expenses_value_pill"
+                android:drawableEnd="@drawable/ic_expenses_edit"
+                android:drawablePadding="8dp"
+                android:foreground="?attr/selectableItemBackgroundBorderless"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="7dp"
+                android:textColor="@color/charcoal_text"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                tools:text="520 €" />
+
+            <androidx.appcompat.widget.AppCompatImageButton
+                android:id="@+id/buttonRemoveExtra"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_marginStart="6dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Remover despesa"
+                android:padding="9dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_expenses_close" />
+        </LinearLayout>
+
+        <ProgressBar
+            android:id="@+id/progressExtra"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="5dp"
+            android:layout_marginTop="12dp"
+            android:max="1000"
+            android:progressDrawable="@drawable/bg_summary_progress_orange"
+            tools:progress="400" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>
