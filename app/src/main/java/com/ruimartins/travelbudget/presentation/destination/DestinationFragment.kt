@@ -57,11 +57,6 @@ class DestinationFragment : Fragment(R.layout.fragment_destination) {
             }
         }
 
-        // Botão para aceder a Orçamentos Guardados
-        binding.cardSavedBudgets.setOnClickListener {
-            findNavController().navigate(R.id.action_destination_to_saved)
-        }
-
         binding.buttonContinue.setOnClickListener {
             val name = binding.editTripName.text.toString().trim()
             val destination = binding.editDestination.text.toString().trim()

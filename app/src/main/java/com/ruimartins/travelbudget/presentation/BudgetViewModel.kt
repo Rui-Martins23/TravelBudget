@@ -50,6 +50,17 @@ class BudgetViewModel : ViewModel() {
         updateTrip { it.copy(expenses = it.expenses + Expense(category, amount)) }
     }
 
+    fun updateExpenseAtIndex(index: Int, amount: Double) {
+        if (!amount.isFinite() || amount <= 0) return
+
+        updateTrip { trip ->
+            val updatedExpenses = trip.expenses.mapIndexed { position, expense ->
+                if (position == index) expense.copy(amount = amount) else expense
+            }
+            trip.copy(expenses = updatedExpenses)
+        }
+    }
+
     fun removeExpenseAtIndex(index: Int) {
         updateTrip { trip ->
             val remainingExpenses = trip.expenses.filterIndexed { position, _ ->
